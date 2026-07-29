@@ -1,0 +1,1878 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Noto+Sans+Khmer:wght@300;400;500;600;700&family=Battambang:wght@400;700&display=swap');
+
+/* CSS Custom Properties & Design System Variables */
+:root {
+  /* Latin first, Khmer webfonts as fallback so mixed EN/KH strings always render */
+  --font-latin: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-khmer: 'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', 'Khmer OS Battambang', 'Khmer OS', sans-serif;
+  --font-primary: 'Inter', 'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif;
+
+  /* Shared Colors */
+  --color-primary: #7c3aed; /* Violet */
+  --color-primary-glow: rgba(124, 58, 237, 0.15);
+  --color-secondary: #06b6d4; /* Teal/Cyan */
+  --color-secondary-glow: rgba(6, 182, 212, 0.15);
+  
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+
+  /* Light Theme Variables */
+  --bg-main: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f1f5f9;
+  --border-color: #e2e8f0;
+  --border-focus: #7c3aed;
+  
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"] {
+  --bg-main: #090d16;
+  --bg-surface: #111827;
+  --bg-surface-hover: #1f2937;
+  --border-color: #374151;
+  --border-focus: #a78bfa;
+
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --text-inverse: #090d16;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+
+  --glass-bg: rgba(17, 24, 39, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  --color-primary-glow: rgba(167, 139, 250, 0.15);
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+  transition: background-color var(--transition-normal), color var(--transition-normal), background-image var(--transition-normal);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Light Mode background */
+html:not([data-theme="dark"]) body {
+  background-color: #f8fafc !important;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.04) 0%, transparent 60%),
+    linear-gradient(to bottom, rgba(248, 250, 252, 0.85), rgba(248, 250, 252, 0.90)),
+    url('/images/khmer_bg.png') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-blend-mode: normal, normal, multiply !important;
+}
+
+/* Dark Mode background */
+html[data-theme="dark"] body {
+  background-color: #0a0d16 !important;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 0% 100%, rgba(6, 182, 212, 0.04) 0%, transparent 40%),
+    linear-gradient(to bottom, rgba(10, 13, 22, 0.78), rgba(10, 13, 22, 0.84)),
+    url('/images/khmer_bg.png') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-blend-mode: normal, normal, normal, overlay !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Glassmorphism Helper Classes - Khmer enhanced */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 2px solid var(--glass-border);
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 20px rgba(124, 58, 237, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(124, 58, 237, 0.3),
+    transparent);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border var(--transition-normal);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-primary);
+}
+
+/* Glowing Neon Elements */
+.glow-primary {
+  box-shadow: 0 0 15px var(--color-primary-glow);
+}
+
+.glow-secondary {
+  box-shadow: 0 0 15px var(--color-secondary-glow);
+}
+
+/* Responsive Container Grid */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Layout Utilities */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-cols-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* Modern Gradient Text - Khmer enhanced */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 10px rgba(124, 58, 237, 0.1);
+}
+
+/* Khmer Title Styling */
+h1[data-khmer-title],
+h2[data-khmer-title] {
+  position: relative;
+  display: inline-block;
+  padding: 10px 20px;
+}
+
+h1[data-khmer-title]::before,
+h2[data-khmer-title]::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-size: 0.6em;
+  opacity: 0.6;
+}
+
+h1[data-khmer-title]::after,
+h2[data-khmer-title]::after {
+  content: '✦';
+  position: absolute;
+  right: 0;
+  color: var(--color-secondary);
+  font-size: 0.6em;
+  opacity: 0.6;
+}
+
+/* Dynamic Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  user-select: none;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), #a78bfa);
+  color: white;
+  box-shadow: 0 4px 12px var(--color-primary-glow);
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--color-secondary), #22d3ee);
+  color: white;
+  box-shadow: 0 4px 12px var(--color-secondary-glow);
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.btn-secondary::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(6, 182, 212, 0.4);
+  background: linear-gradient(135deg, #22d3ee, #06b6d4);
+}
+
+.btn-secondary:hover::before {
+  opacity: 1;
+}
+
+.btn-outline {
+  border: 1.5px solid var(--border-color);
+  color: var(--text-main);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--text-muted);
+}
+
+.btn-ghost {
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  color: var(--text-main);
+  background: var(--bg-surface-hover);
+}
+
+
+
+.btn-danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Beautiful Floating Form Controls */
+.form-group {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  transition: all var(--transition-normal);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-glow);
+  background: var(--bg-surface-hover);
+}
+
+/* Custom Swiper/Gallery Image Sizing */
+.image-uploader-area {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  background: var(--bg-surface);
+}
+
+.image-uploader-area:hover {
+  border-color: var(--color-primary);
+  background: var(--bg-surface-hover);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px var(--color-primary-glow); }
+  50% { box-shadow: 0 0 20px rgba(124, 58, 237, 0.3); }
+}
+
+.animate-fade {
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+.animate-slide {
+  animation: slideInLeft var(--transition-normal) forwards;
+}
+
+.pulse-glow-effect {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+/* Badge Layouts - Khmer enhanced */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  position: relative;
+  letter-spacing: 0.5px;
+}
+
+.badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2));
+  pointer-events: none;
+}
+
+.badge-new {
+  background: linear-gradient(135deg, var(--color-secondary-glow), rgba(6, 182, 212, 0.25));
+  color: var(--color-secondary);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.badge-hot {
+  background: linear-gradient(135deg, var(--color-primary), #a78bfa) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.5);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.badge-urgent {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.08));
+  color: var(--color-danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Sticky Header styling - Khmer inspired */
+.header-blur {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--border-color);
+  background: var(--glass-bg);
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.08);
+}
+
+.header-blur::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--color-primary) 25%,
+    var(--color-secondary) 50%,
+    var(--color-primary) 75%,
+    transparent 100%);
+  opacity: 0.5;
+}
+
+/* ==========================================================================
+   KHMER LANGUAGE SUPPORT
+   Khmer glyphs stack subscripts (coeng) below and vowel signs above the base
+   letter, so they need a taller line box than Latin and must never receive
+   letter-spacing or uppercasing (both break the script).
+   `data-lang` is set on <html> by AppContext.
+   ========================================================================== */
+body {
+  line-height: 1.6;
+}
+
+/* Any element explicitly holding Khmer text */
+:lang(km),
+.khmer-text {
+  font-family: var(--font-khmer);
+}
+
+html[data-lang="kh"] {
+  --font-primary: 'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', 'Inter', sans-serif;
+}
+
+html[data-lang="kh"] body {
+  line-height: 1.9;
+  letter-spacing: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  /* Khmer has no inter-word spaces; allow breaking inside long runs */
+  line-break: normal;
+}
+
+/* Headings ship inline line-height/letter-spacing/uppercase from JSX,
+   so these overrides need !important to win. */
+html[data-lang="kh"] h1,
+html[data-lang="kh"] h2,
+html[data-lang="kh"] h3,
+html[data-lang="kh"] h4,
+html[data-lang="kh"] h5,
+html[data-lang="kh"] h6 {
+  line-height: 1.65 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+html[data-lang="kh"] .badge,
+html[data-lang="kh"] .custom-table th,
+html[data-lang="kh"] .btn,
+html[data-lang="kh"] .form-label,
+html[data-lang="kh"] label {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+html[data-lang="kh"] .badge {
+  line-height: 1.5;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+/* Form fields keep a tighter leading so text stays centred in fixed heights,
+   but still tall enough that coeng/vowel marks are not clipped. */
+html[data-lang="kh"] .form-control,
+html[data-lang="kh"] .ks-select__trigger,
+html[data-lang="kh"] .ks-select__option {
+  line-height: 1.6;
+}
+
+html[data-lang="kh"] input.form-control,
+html[data-lang="kh"] select.form-control {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+html[data-lang="kh"] textarea.form-control {
+  line-height: 1.8;
+}
+
+/* Buttons with a fixed pixel height still need room for the taller line box */
+html[data-lang="kh"] .btn {
+  line-height: 1.6;
+}
+
+/* Light Mode Khmer Text Enhancement */
+:root html[data-lang="kh"] {
+  --font-primary: 'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif;
+  --khmer-text-color: #0a0e27;
+  --khmer-text-muted: #475569;
+}
+
+/* Light Mode - Khmer Text Visibility */
+html[data-lang="kh"] body {
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-lang="kh"] .khmer-text {
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Light Mode specific Khmer enhancements */
+html[data-lang="kh"] h1 { font-weight: 800; font-size: 1.1em; }
+html[data-lang="kh"] h2 { font-weight: 700; font-size: 1.05em; }
+html[data-lang="kh"] h3,
+html[data-lang="kh"] h4 { font-weight: 700; }
+html[data-lang="kh"] h5,
+html[data-lang="kh"] h6 { font-weight: 600; }
+
+html[data-lang="kh"] .form-label,
+html[data-lang="kh"] .text-muted {
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+  letter-spacing: 0.2px !important;
+}
+
+html[data-lang="kh"] .btn {
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  color: white !important;
+}
+
+html[data-lang="kh"] .btn-outline {
+  color: var(--text-main) !important;
+}
+
+html[data-lang="kh"] .badge {
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+}
+
+/* Force color on all text content in Khmer mode */
+html[data-lang="kh"] .text-main {
+  color: var(--text-main) !important;
+}
+
+html[data-lang="kh"] [style*="color:"] {
+  color: var(--text-main) !important;
+}
+
+html[data-lang="kh"] .custom-table th,
+html[data-lang="kh"] .custom-table td {
+  color: var(--text-main) !important;
+}
+
+/* Dark mode Khmer - Enhanced visibility */
+html[data-theme="dark"][data-lang="kh"] {
+  --text-main: #f5f7fa;
+  --text-muted: #cbd5e1;
+}
+
+html[data-theme="dark"][data-lang="kh"] * {
+  color: #e2e8f0 !important;
+  font-weight: 600 !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-theme="dark"][data-lang="kh"] h1,
+html[data-theme="dark"][data-lang="kh"] h2,
+html[data-theme="dark"][data-lang="kh"] h3,
+html[data-theme="dark"][data-lang="kh"] h4,
+html[data-theme="dark"][data-lang="kh"] h5,
+html[data-theme="dark"][data-lang="kh"] h6 {
+  color: #f5f7fa !important;
+  font-weight: 800 !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+  letter-spacing: 0.3px !important;
+  line-height: 1.8 !important;
+}
+
+html[data-theme="dark"][data-lang="kh"] p,
+html[data-theme="dark"][data-lang="kh"] span,
+html[data-theme="dark"][data-lang="kh"] div {
+  color: #e2e8f0 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.2px !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+html[data-theme="dark"][data-lang="kh"] .form-label,
+html[data-theme="dark"][data-lang="kh"] label {
+  color: #cbd5e1 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+html[data-theme="dark"][data-lang="kh"] .form-control,
+html[data-theme="dark"][data-lang="kh"] input,
+html[data-theme="dark"][data-lang="kh"] textarea,
+html[data-theme="dark"][data-lang="kh"] select {
+  color: #e2e8f0 !important;
+  font-weight: 600 !important;
+}
+
+html[data-theme="dark"][data-lang="kh"] .btn,
+html[data-theme="dark"][data-lang="kh"] button {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  letter-spacing: 0.5px !important;
+}
+
+html[data-theme="dark"][data-lang="kh"] .badge {
+  font-weight: 800 !important;
+  letter-spacing: 0.8px !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Skeleton Loading Screens */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-surface-hover) 25%, var(--border-color) 50%, var(--bg-surface-hover) 75%);
+  background-size: 200% 100%;
+  animation: loading-skeleton 1.5s infinite;
+}
+
+@keyframes loading-skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Khmer Featured Section */
+.khmer-featured {
+  position: relative;
+  padding: 2px;
+  border-radius: 16px;
+  background: linear-gradient(135deg,
+    var(--color-primary),
+    var(--color-secondary),
+    var(--color-primary));
+}
+
+.khmer-featured > * {
+  background: var(--bg-surface);
+  border-radius: 14px;
+  padding: inherit;
+}
+
+.khmer-featured-title {
+  position: relative;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.khmer-featured-title::after {
+  content: '✦';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--color-primary);
+  font-size: 1.2rem;
+}
+
+/* Custom Table Design - Khmer enhanced */
+.custom-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.custom-table th {
+  background: var(--bg-surface-hover);
+  padding: 14px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1.5px solid var(--border-color);
+}
+
+.custom-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.95rem;
+}
+
+.custom-table tr:last-child td {
+  border-bottom: none;
+}
+
+.custom-table tbody tr:hover {
+  background: var(--bg-surface-hover);
+}
+
+/* Khmer Decorative Separator */
+.khmer-divider {
+  position: relative;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.khmer-divider::before,
+.khmer-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--border-color),
+    transparent);
+}
+
+.khmer-divider::after {
+  margin-left: 16px;
+}
+
+.khmer-divider__center {
+  padding: 0 16px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Khmer Accent Border */
+.khmer-accent-border {
+  border-left: 4px solid transparent;
+  border-image: linear-gradient(180deg,
+    var(--color-primary) 0%,
+    var(--color-secondary) 50%,
+    var(--color-primary) 100%) 1;
+  padding-left: 16px;
+}
+
+/* Responsive grid layouts */
+@media (max-width: 1024px) {
+  .grid-cols-4 {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-cols-4 {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+  }
+  .hide-on-mobile {
+    display: none !important;
+  }
+}
+
+/* Custom Dropdown Styling */
+select.form-control {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  padding-right: 40px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+[data-theme="dark"] select.form-control {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+select.form-control:focus {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c3aed' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+[data-theme="dark"] select.form-control:focus {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a78bfa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+/* Fix vertical padding for inputs with fixed height to prevent text clipping */
+input.form-control {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+/* Category Vertical Circular Buttons Styles */
+.category-btn {
+  transition: transform var(--transition-fast) !important;
+}
+
+.category-btn:hover {
+  transform: translateY(-4px) !important;
+}
+
+/* ==========================================================================
+   KS-SELECT — custom dropdown
+   Native <select> option lists cannot be themed (they render with the OS
+   palette, ignoring dark mode and the Khmer font), so every dropdown in the
+   app uses this listbox instead.
+   ========================================================================== */
+.ks-select {
+  position: relative;
+  width: 100%;
+}
+
+.ks-select__trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 38px 8px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.ks-select__trigger:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+
+.ks-select__trigger:focus-visible,
+.ks-select--open .ks-select__trigger {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-glow);
+  outline: none;
+}
+
+.ks-select__trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ks-select__icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.ks-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ks-select__value--placeholder {
+  color: var(--text-muted);
+}
+
+.ks-select__caret {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: transform var(--transition-fast);
+}
+
+.ks-select--open .ks-select__caret {
+  transform: translateY(-50%) rotate(180deg);
+  color: var(--color-primary);
+}
+
+.ks-select__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+}
+
+.ks-select__menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 901;
+  max-height: 264px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
+  animation: ks-select-in 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ks-select__menu--down { top: calc(100% + 6px); }
+.ks-select__menu--up { bottom: calc(100% + 6px); }
+
+@keyframes ks-select-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ks-select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--text-main);
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.ks-select__option + .ks-select__option {
+  margin-top: 2px;
+}
+
+.ks-select__option--active {
+  background: var(--bg-surface-hover);
+}
+
+.ks-select__option--selected {
+  background: var(--color-primary-glow);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.ks-select__option--selected.ks-select__option--active {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.ks-select__option-check {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.ks-select__count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background: var(--bg-surface-hover);
+  color: var(--text-muted);
+}
+
+.ks-select__empty {
+  padding: 14px 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   MODAL / DIALOG
+   ========================================================================== */
+.ks-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(9, 13, 22, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fadeIn 0.2s ease forwards;
+}
+
+.ks-modal {
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  animation: ks-modal-in 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes ks-modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ==========================================================================
+   SELLER SHOP PAGE
+   ========================================================================== */
+.shop-cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+}
+
+.shop-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 0);
+  background-size: 18px 18px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.shop-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .shop-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .shop-toolbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   KHMER CULTURAL DESIGN - Light Mode Enhancements
+   ════════════════════════════════════════════════════════════════ */
+
+/* Light Mode: Khmer Background Patterns */
+html:not([data-theme="dark"]) {
+  --khmer-gold: #d4a45b;
+  --khmer-red: #c41e3a;
+  --khmer-silver: #e8e8e8;
+  --khmer-saffron: #f9a825;
+}
+
+
+/* Khmer Ornamental Dividers */
+html:not([data-theme="dark"]) .container::before,
+html:not([data-theme="dark"]) main > div::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--khmer-gold) 20%,
+    var(--khmer-gold) 80%,
+    transparent 100%
+  );
+  margin-bottom: 20px;
+  opacity: 0.3;
+}
+
+/* Header with Khmer decorative top border */
+html:not([data-theme="dark"]) .header-blur::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--khmer-red) 25%,
+    var(--khmer-gold) 50%,
+    var(--khmer-red) 75%,
+    transparent 100%
+  );
+}
+
+/* Khmer Decorative Section Titles */
+html:not([data-theme="dark"]) h1,
+html:not([data-theme="dark"]) h2 {
+  position: relative;
+  padding-bottom: 16px;
+}
+
+html:not([data-theme="dark"]) h2::after {
+  content: '✦';
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  color: var(--khmer-gold);
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+/* Glass cards - Light Mode with Khmer borders */
+html:not([data-theme="dark"]) .glass {
+  position: relative;
+  border: 2px solid #d4a45b !important;
+  background: var(--bg-surface) !important;
+  box-shadow: 0 4px 12px rgba(212, 164, 91, 0.12);
+  transition: all var(--transition-normal);
+}
+
+html:not([data-theme="dark"]) .glass:hover {
+  box-shadow: 0 8px 20px rgba(212, 164, 91, 0.2);
+  border-color: #c41e3a !important;
+}
+
+/* Khmer palm leaf corner ornaments */
+html:not([data-theme="dark"]) .glass::before {
+  content: '🌴';
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  font-size: 1.2rem;
+  opacity: 0.4;
+  z-index: 10;
+}
+
+html:not([data-theme="dark"]) .glass::after {
+  content: '🌴';
+  position: absolute;
+  bottom: -10px;
+  right: 20px;
+  font-size: 1.2rem;
+  opacity: 0.4;
+  transform: rotate(180deg);
+  z-index: 10;
+}
+
+/* Category buttons with Khmer styling */
+html:not([data-theme="dark"]) .category-btn {
+  position: relative;
+}
+
+html:not([data-theme="dark"]) .category-btn div {
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(var(--bg-surface), var(--bg-surface)),
+    linear-gradient(
+      135deg,
+      rgba(212, 164, 91, 0.2) 0%,
+      rgba(212, 164, 91, 0.1) 100%
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* Badges with Khmer colors */
+html:not([data-theme="dark"]) .badge {
+  background: linear-gradient(
+    135deg,
+    rgba(212, 164, 91, 0.2),
+    rgba(196, 30, 58, 0.15)
+  ) !important;
+  border: 1px solid var(--khmer-gold) !important;
+  color: #0a0e27 !important;
+}
+
+html:not([data-theme="dark"]) .badge-new {
+  background: linear-gradient(
+    135deg,
+    var(--khmer-saffron),
+    var(--khmer-gold)
+  ) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(249, 168, 37, 0.3) !important;
+}
+
+/* Buttons with Khmer aesthetics */
+html:not([data-theme="dark"]) .btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    #6d28d9 100%
+  ) !important;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+html:not([data-theme="dark"]) .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+html:not([data-theme="dark"]) .btn-primary:hover::before {
+  opacity: 1;
+}
+
+/* Khmer footer styling - Light Mode */
+footer.footer-khmer {
+  background-color: var(--bg-surface) !important;
+  border-top: 3px solid transparent !important;
+  position: relative;
+}
+
+html:not([data-theme="dark"]) footer.footer-khmer {
+  background-image:
+    linear-gradient(var(--bg-surface), var(--bg-surface)),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      #d4a45b 10%,
+      #c41e3a 30%,
+      #d4a45b 50%,
+      #c41e3a 70%,
+      #d4a45b 90%,
+      transparent 100%
+    ) !important;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+html:not([data-theme="dark"]) footer.footer-khmer::before {
+  content: '✦';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.4rem;
+  color: #d4a45b;
+  opacity: 0.8;
+  z-index: 10;
+}
+
+html:not([data-theme="dark"]) footer.footer-khmer::after {
+  content: '🌾';
+  position: absolute;
+  bottom: 10px;
+  left: 20px;
+  font-size: 1.2rem;
+  opacity: 0.3;
+}
+
+/* Dark mode footer */
+[data-theme="dark"] footer.footer-khmer {
+  background-color: #111827 !important;
+  border-top: 3px solid #374151 !important;
+}
+
+/* Khmer decorative line separators */
+html:not([data-theme="dark"]) hr,
+html:not([data-theme="dark"]) .divider {
+  border: none;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--khmer-gold) 15%,
+    var(--khmer-red) 50%,
+    var(--khmer-gold) 85%,
+    transparent 100%
+  );
+  margin: 24px 0;
+  opacity: 0.5;
+  position: relative;
+}
+
+html:not([data-theme="dark"]) hr::before,
+html:not([data-theme="dark"]) .divider::before {
+  content: '🌾';
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  background: var(--bg-main);
+  padding: 0 8px;
+  font-size: 0.9rem;
+  opacity: 0.5;
+}
+
+/* Product cards - Light Mode */
+html:not([data-theme="dark"]) .product-card {
+  border-top: 3px solid #d4a45b !important;
+  border: 1px solid var(--border-color) !important;
+  border-top: 3px solid #d4a45b !important;
+  position: relative;
+  transition: all var(--transition-normal);
+  background: var(--bg-surface) !important;
+}
+
+html:not([data-theme="dark"]) .product-card::before {
+  content: '✦';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #d4a45b;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  z-index: 10;
+}
+
+html:not([data-theme="dark"]) .product-card:hover::before {
+  opacity: 0.7;
+}
+
+html:not([data-theme="dark"]) .product-card:hover {
+  box-shadow: 0 6px 16px rgba(212, 164, 91, 0.15);
+}
+
+/* Form inputs with Khmer styling */
+html:not([data-theme="dark"]) .form-control {
+  border: 2px solid var(--border-color);
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f9fafb 100%
+  );
+  transition: all var(--transition-fast);
+}
+
+html:not([data-theme="dark"]) .form-control:focus {
+  border-color: var(--khmer-gold);
+  box-shadow: 0 0 0 3px rgba(212, 164, 91, 0.1);
+}
+
+/* Khmer section headers with temple-inspired styling */
+html:not([data-theme="dark"]) .section-header {
+  position: relative;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--khmer-gold);
+  margin-bottom: 24px;
+}
+
+html:not([data-theme="dark"]) .section-header::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--khmer-red),
+    var(--khmer-gold)
+  );
+}
+
+/* Khmer accent line for featured sections */
+html:not([data-theme="dark"]) .featured-section {
+  position: relative;
+  padding-left: 20px;
+}
+
+html:not([data-theme="dark"]) .featured-section::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(
+    180deg,
+    var(--khmer-red) 0%,
+    var(--khmer-gold) 50%,
+    var(--khmer-red) 100%
+  );
+}
+
+/* Subtle Khmer patterns on large sections */
+html:not([data-theme="dark"]) .hero-section,
+html:not([data-theme="dark"]) main > div:first-child {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    #f8fafc 0%,
+    rgba(212, 164, 91, 0.05) 50%,
+    #f8fafc 100%
+  );
+}
+
+/* Khmer corner decorations */
+html:not([data-theme="dark"]) .corner-decoration::before {
+  content: '❖';
+  color: var(--khmer-gold);
+  opacity: 0.4;
+  font-size: 1.2rem;
+}
+
+html:not([data-theme="dark"]) .corner-decoration::after {
+  content: '❖';
+  color: var(--khmer-gold);
+  opacity: 0.4;
+  font-size: 1.2rem;
+}
+
+/* Light mode text with Khmer cultural warmth */
+html:not([data-theme="dark"]) .text-khmer {
+  color: #0a0e27;
+  font-weight: 600;
+}
+
+
+/* Search Bar Khmer styling - Light Mode */
+html:not([data-theme="dark"]) .search-bar-container input {
+  border: 2px solid #d4a45b !important;
+  background-color: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+  transition: all var(--transition-fast);
+}
+
+html:not([data-theme="dark"]) .search-bar-container input:focus {
+  box-shadow: 0 0 0 3px rgba(212, 164, 91, 0.15) !important;
+  border-color: #c41e3a !important;
+}
+
+/* Enhanced Hero Section */
+html:not([data-theme="dark"]) main > div:first-child {
+  background: linear-gradient(135deg,
+    rgba(248, 250, 252, 0.8) 0%,
+    rgba(212, 164, 91, 0.05) 50%,
+    rgba(248, 250, 252, 0.8) 100%);
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg,
+    transparent 0%,
+    #d4a45b 20%,
+    #c41e3a 50%,
+    #d4a45b 80%,
+    transparent 100%) 1;
+}
+
+/* Category Buttons - Light Mode */
+html:not([data-theme="dark"]) .category-btn div {
+  border: 2px solid #d4a45b !important;
+  background: var(--bg-surface) !important;
+  box-shadow: 0 2px 8px rgba(212, 164, 91, 0.15);
+  transition: all var(--transition-normal);
+}
+
+html:not([data-theme="dark"]) .category-btn div:hover {
+  box-shadow: 0 6px 16px rgba(212, 164, 91, 0.25);
+  border-color: #c41e3a !important;
+}
+
+html:not([data-theme="dark"]) .category-btn span {
+  color: var(--text-main) !important;
+  font-weight: 700 !important;
+}
+
+/* Enhanced Filter Section Title */
+html:not([data-theme="dark"]) .form-label {
+  color: #0a0e27 !important;
+  font-weight: 700 !important;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+html:not([data-theme="dark"]) .form-label::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background: linear-gradient(90deg, #d4a45b, #c41e3a);
+  opacity: 0.6;
+}
+
+/* Featured/Highlighted sections */
+html:not([data-theme="dark"]) .featured-section {
+  border-left: 4px solid transparent;
+  border-image: linear-gradient(180deg, #c41e3a 0%, #d4a45b 50%, #c41e3a 100%) 1;
+  padding-left: 16px;
+}
+
+/* Light Mode Section Dividers */
+html:not([data-theme="dark"]) .section-header {
+  position: relative;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #d4a45b;
+}
+
+html:not([data-theme="dark"]) .section-header::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #c41e3a, #d4a45b, #c41e3a);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+/* ==========================================================================
+   PREMIUM STYLE UPGRADES (Animations, Theme Glows & Visual Aesthetics)
+   ========================================================================== */
+
+/* Customized Glowing Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  border-radius: 6px;
+  border: 2px solid var(--bg-main);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+}
+
+/* Traditional Khmer Watermark Slow Scroll (Parallax Effect) */
+body {
+  background-attachment: fixed !important;
+  background-size: 380px 380px !important;
+  animation: bg-pan-slow 160s linear infinite !important;
+}
+@keyframes bg-pan-slow {
+  0% { background-position: 0 0; }
+  100% { background-position: 380px 380px; }
+}
+
+/* Premium Product Card Hover Glow Effects */
+.glass-card {
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease !important;
+  border: 1px solid var(--border-color) !important;
+  will-change: transform, box-shadow;
+}
+.glass-card:hover {
+  transform: translateY(-8px) scale(1.01) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 12px 30px var(--color-primary-glow), 0 0 15px rgba(124, 58, 237, 0.08) !important;
+}
+.glass-card:hover .product-card-img {
+  transform: scale(1.06) !important;
+}
+
+/* Floating Ambient Glow Orbs */
+.ambient-glow-orb-1 {
+  position: fixed;
+  top: -150px;
+  left: -150px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-primary-glow) 0%, transparent 70%);
+  filter: blur(90px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  animation: float-glow-1 25s ease-in-out infinite alternate;
+}
+.ambient-glow-orb-2 {
+  position: fixed;
+  bottom: -150px;
+  right: -150px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
+  filter: blur(100px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  animation: float-glow-2 30s ease-in-out infinite alternate;
+}
+@keyframes float-glow-1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(120px, 90px) scale(1.25); }
+}
+@keyframes float-glow-2 {
+  0% { transform: translate(0, 0) scale(1.1); }
+  100% { transform: translate(-140px, -70px) scale(0.9); }
+}
+
+/* Animated Category Quick Bar */
+.category-btn {
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+.category-btn:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 10px 24px var(--color-primary-glow) !important;
+  border-color: var(--color-primary) !important;
+}
+.category-btn:hover svg {
+  transform: scale(1.2) rotate(6deg) !important;
+  color: var(--color-secondary) !important;
+}
+.category-btn svg {
+  transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), color 0.3s ease !important;
+}
+
+/* Light Mode Glass Card Adjustments */
+html:not([data-theme="dark"]) .glass-card:hover {
+  box-shadow: 0 12px 30px rgba(196, 30, 58, 0.12) !important;
+}
+
+/* Antigravity Design Upgrades - Custom Styles */
+.nav-link-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-active-dot {
+  position: absolute;
+  bottom: -6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 10px var(--color-primary);
+  animation: dot-pulse 2s infinite ease-in-out;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.4); opacity: 1; }
+}
+
+.quick-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.quick-tag:hover {
+  background: var(--color-primary-glow);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px var(--color-primary-glow);
+}
+
+.spec-badge {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.spec-badge:hover {
+  transform: translateY(-2px);
+  border-left-color: var(--color-secondary);
+  box-shadow: var(--shadow-md), 0 0 10px var(--color-secondary-glow);
+}
+
+.chat-bubble-me {
+  background: linear-gradient(135deg, var(--color-primary), #8b5cf6) !important;
+  color: white !important;
+  border-radius: 16px 16px 2px 16px !important;
+  box-shadow: 0 3px 10px var(--color-primary-glow);
+}
+
+.chat-bubble-them {
+  background: var(--bg-surface-hover) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-color);
+  border-radius: 16px 16px 16px 2px !important;
+}
+
+.theme-toggle-btn svg {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle-btn:hover svg {
+  transform: rotate(45deg);
+}
+
+/* Category count pulse */
+.category-count-badge {
+  animation: badge-pulse 2s infinite alternate ease-in-out;
+}
+
+@keyframes badge-pulse {
+  0% { transform: scale(1); box-shadow: 0 2px 6px rgba(124, 58, 237, 0.2); }
+  100% { transform: scale(1.08); box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4); }
+}
+
+.image-gallery-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.image-gallery-container:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 20px var(--color-primary-glow);
+}
+
+/* Category Horizontal Scroll Container */
+.category-scroll-container {
+  display: flex;
+  gap: 24px;
+  margin: 0 auto 30px auto;
+  padding: 10px 20px;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  width: 100%;
+  justify-content: center;
+  flex-wrap: nowrap !important;
+}
+
+.category-scroll-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+@media (max-width: 1100px) {
+  .category-scroll-container {
+    justify-content: flex-start;
+  }
+}
+
